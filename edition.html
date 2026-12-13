@@ -41,6 +41,7 @@
 <main id="main"></main>
 <footer class="foot"><div class="foot-in"><img src="assets/logo-neven-campus-skale.png" alt="Neven Campus Skale"><div>COM AZUR Le Mag, le magazine des étudiants de Neven Campus Skale Mandelieu.<br>© 2026 Neven Education. Reproduction interdite sans autorisation écrite.</div></div></footer>
 <script src="assets/commun.js"></script>
+<script src="assets/stats.js"></script>
 <script>
 const n=+new URLSearchParams(location.search).get('n');
 const main=document.getElementById('main');
@@ -72,6 +73,8 @@ CA.editions().then(eds=>{
      <div>${moins?`<a href="edition.html?n=${moins.numero}">← N°${moins.numero}<span>${CA.esc(moins.libelle_date)}</span></a>`:''}</div>
      <div style="text-align:right">${plus?`<a href="edition.html?n=${plus.numero}">N°${plus.numero} →<span>${CA.esc(plus.libelle_date)}</span></a>`:''}</div>
    </nav>`;
+  caFiche(e);
+  main.querySelectorAll('[data-stat]').forEach(a=>a.addEventListener('click',()=>caStat(e,a.dataset.stat)));
 }).catch(()=>{main.innerHTML='<div class="missing"><p>Les éditions n’ont pas pu être chargées. Recharge la page.</p></div>';});
 </script>
 </body>

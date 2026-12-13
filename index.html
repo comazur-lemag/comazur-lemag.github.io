@@ -125,6 +125,7 @@ footer img{width:84px;height:auto;mix-blend-mode:multiply}
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="assets/stats.js"></script>
 <script>
 const DECOR='assets/decor-vide.jpg';
 const SLOTS=[[[1230,188],[1328,185],[1322,330],[1228,336]],[[1362,168],[1465,166],[1462,322],[1353,328]],[[1508,154],[1630,140],[1626,318],[1500,322]],
@@ -164,8 +165,8 @@ const mwin=document.getElementById('mwin'),sm=stage();mwin.appendChild(sm);
 
 function ouvrir(e){
   if(!e)return;
-  if(e.statut==='courante'&&e.heyzine)return window.open(e.heyzine,'_blank','noopener');
-  if(e.pdf)return window.open(e.pdf,'_blank','noopener');
+  if(e.statut==='courante'&&e.heyzine){caStat(e,'heyzine');return window.open(e.heyzine,'_blank','noopener');}
+  if(e.pdf){caStat(e,'pdf');return window.open(e.pdf,'_blank','noopener');}
   toast('La lecture en ligne du '+label(e)+' arrive très bientôt');
 }
 function render(){
