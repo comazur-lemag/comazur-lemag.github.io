@@ -6,13 +6,16 @@ Site : https://comazur-lemag.github.io/
 
 ## Ajouter ou mettre à jour une édition
 
-Tout le contenu du site vient d'un seul fichier : `data/editions.json`.
+Le plus simple : la page d'administration **https://comazur-lemag.github.io/admin.html**.
+Elle prépare la couverture (redimensionnée et renommée) et le nouveau fichier `data/editions.json`,
+puis indique les liens GitHub où les déposer. Elle ne contient aucun mot de passe et n'écrit rien toute seule.
 
-1. Déposer la couverture dans `assets/couvertures/` (JPG, environ 1 200 px de haut), nommée `n05.jpg`, `n06.jpg`, etc.
-2. Ouvrir `data/editions.json`, cliquer sur le crayon, et :
-   - passer l'ancienne édition courante en `"statut": "archive"` et renseigner son lien `"pdf"` ;
-   - ajouter la nouvelle édition avec `"statut": "courante"` et son lien `"heyzine"`.
-3. Valider (« Commit changes »). Le site se met à jour en une à deux minutes.
+À chaque modification, GitHub vérifie automatiquement le fichier (`scripts/verifier-editions.mjs`).
+S'il contient une erreur, la publication est bloquée et le site actuel reste en ligne : le détail
+de l'erreur s'affiche dans l'onglet « Actions » du dépôt.
+
+Modification à la main, si besoin : déposer la couverture dans `assets/couvertures/`, puis modifier
+`data/editions.json` avec le crayon de GitHub.
 
 Modèle d'une édition :
 
@@ -38,6 +41,8 @@ Une seule édition doit avoir le statut `courante`. Le champ `statistiques` vaut
 
 - `index.html` : page d'accueil (présentoir, étagères, bibliothèque)
 - `data/editions.json` : liste des éditions
+- `admin.html` : page d'administration (préparer une édition)
+- `scripts/verifier-editions.mjs` et `.github/workflows/publier.yml` : vérification puis publication automatiques
 - `assets/` : décor, couvertures, logo, favicon
 
 © 2026 Neven Education. Reproduction interdite sans autorisation écrite.

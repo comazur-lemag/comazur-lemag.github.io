@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Administration – COM AZUR Le Mag</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/800.css">
+<style>
+:root{--navy:#0c2340;--orange:#f47a1f;--cream:#fdf1ea;--line:rgba(12,35,64,.14);--ok:#1d7a46;--err:#b3261e;--ui:'Montserrat',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--navy);font:500 15px/1.55 var(--ui)}
+header{background:var(--navy);color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header b{font-weight:800;font-size:18px}header small{display:block;opacity:.75;font-size:12.5px}
+header a{color:#fff;font-size:13px}
+main{max-width:980px;margin:0 auto;padding:24px 18px 60px}
+h2{font:800 20px var(--ui);margin:28px 0 12px}
+h2 span{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;align-items:center;justify-content:center;font-size:15px;margin-right:8px;vertical-align:2px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:0 6px 18px rgba(120,70,20,.06)}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.choice{border:2px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;background:#fff}
+.choice input{margin-right:8px;accent-color:var(--orange)}
+.choice.on{border-color:var(--orange);background:#fff7f0}
+.choice small{display:block;color:#5a6472;margin:4px 0 0 24px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 18px}
+label.f{display:block;font-weight:600;font-size:13.5px;margin-bottom:5px}
+.hint{font-size:12.5px;color:#5a6472;margin-top:4px}
+input[type=text],input[type=number],input[type=url],select,textarea{width:100%;font:500 15px var(--ui);color:var(--navy);padding:10px 12px;border:1.5px solid var(--line);border-radius:9px;background:#fff}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(244,122,31,.18)}
+.full{grid-column:1/-1}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:14px}
+.check input{width:18px;height:18px;accent-color:var(--orange);margin-top:2px}
+.msg{font-size:13px;margin-top:4px;color:var(--err);min-height:0}
+.box{border-radius:10px;padding:12px 14px;font-size:14px;margin-top:14px}
+.box.warn{background:#fff4e0;border:1px solid #f2c27b}
+.box.err{background:#fdecea;border:1px solid #f3b4ae;color:var(--err)}
+.box.ok{background:#e8f5ec;border:1px solid #a9d8b8;color:var(--ok)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--ui);padding:12px 22px;border-radius:999px;border:0;cursor:pointer;text-decoration:none}
+.btn.p{background:linear-gradient(180deg,#ff9a3c,#f47a1f);color:#fff;box-shadow:0 6px 16px rgba(244,122,31,.35)}
+.btn.s{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.preview{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.cover{width:150px;aspect-ratio:.707;border-radius:4px;background:linear-gradient(160deg,#123b6d,#0c2340);color:#fff;display:flex;align-items:center;justify-content:center;font:800 28px var(--ui);overflow:hidden;flex:none;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.cover img{width:100%;height:100%;object-fit:cover}
+.tag{display:inline-block;font:700 11px var(--ui);letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:6px;background:#fde9d4;color:#854f0b}
+.tag.a{background:#e6edf5;color:var(--navy)}
+pre{background:#14110e;color:#e9e1d6;border-radius:10px;padding:14px;font:12.5px/1.5 ui-monospace,Menlo,monospace;max-height:340px;overflow:auto;white-space:pre-wrap}
+ol.steps{padding-left:20px;margin:0}ol.steps li{margin:0 0 14px}
+ol.steps a{color:var(--orange);font-weight:600}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div><b>COM AZUR Le Mag · Administration</b><small>Préparer une nouvelle édition ou modifier une édition existante</small></div>
+  <a href="./">← Retour au site</a>
+</header>
+<main>
+  <p>Cette page ne modifie rien toute seule et ne contient aucun mot de passe. Elle prépare le fichier des éditions : tu le colles ensuite dans GitHub avec ton compte, et le site se met à jour après une vérification automatique.</p>
+
+  <h2><span>1</span>Que veux-tu faire ?</h2>
+  <div class="choices" id="modes">
+    <label class="choice on"><input type="radio" name="mode" value="new" checked>Publier un nouveau numéro<small>Il devient l'édition en cours ; l'ancien passe en archive.</small></label>
+    <label class="choice"><input type="radio" name="mode" value="edit">Modifier une édition existante<small>Ajouter un lien Heyzine ou PDF, corriger un résumé…</small></label>
+  </div>
+
+  <h2><span>2</span>Les informations</h2>
+  <div class="card">
+    <div id="pickWrap" class="hidden" style="margin-bottom:16px">
+      <label class="f" for="pick">Édition à modifier</label>
+      <select id="pick"></select>
+    </div>
+    <div class="grid">
+      <div><label class="f" for="numero">Numéro</label><input type="number" id="numero" min="1" step="1"><div class="msg" id="m-numero"></div></div>
+      <div><label class="f" for="mois">Mois de parution</label><select id="mois"></select></div>
+      <div><label class="f" for="annee">Année</label><input type="number" id="annee" min="2025" max="2100" step="1"><div class="msg" id="m-date"></div></div>
+      <div><label class="f" for="pages">Nombre de pages</label><input type="number" id="pages" min="1" step="1"><div class="msg" id="m-pages"></div></div>
+      <div class="full"><label class="f" for="resume">Résumé (une ou deux phrases)</label><textarea id="resume" maxlength="400" placeholder="Les rubriques et les sujets forts du numéro"></textarea><div class="hint"><span id="count">0</span> / 400 caractères</div><div class="msg" id="m-resume"></div></div>
+      <div class="full"><label class="f" for="heyzine">Lien Heyzine <span style="font-weight:500">(si le numéro est sur Heyzine)</span></label><input type="url" id="heyzine" placeholder="https://heyzine.com/flip-book/…"><div class="msg" id="m-heyzine"></div></div>
+      <div class="full"><label class="f" for="pdf">Lien du PDF sur Google Drive</label><input type="url" id="pdf" placeholder="Colle le lien de partage du fichier"><div class="hint">Le fichier doit être dans le dossier « COM AZUR Le Mag – PDF publics ». N'importe quel lien de partage Drive est accepté, il est nettoyé automatiquement.</div><div class="msg" id="m-pdf"></div></div>
+      <div class="full" id="statsWrap"><label class="check"><input type="checkbox" id="stats" checked>Compter cette édition dans les statistiques</label></div>
+      <div class="full" id="courWrap"><label class="check"><input type="checkbox" id="courante" checked>Elle devient l'édition en cours (affichée sur le présentoir)</label></div>
+    </div>
+    <div id="prevArchive" class="box warn hidden"></div>
+  </div>
+
+  <h2><span>3</span>La couverture</h2>
+  <div class="card">
+    <p style="margin-top:0">Choisis l'image de la couverture (page 1 du magazine, JPG ou PNG). Elle est redimensionnée et renommée automatiquement pour le site.</p>
+    <input type="file" id="file" accept="image/*">
+    <div class="row"><button class="btn s hidden" id="dl">Télécharger <b id="dlName"></b></button><span class="hint" id="coverHint">Pour une modification sans nouvelle couverture, tu peux passer cette étape.</span></div>
+  </div>
+
+  <h2><span>4</span>Aperçu et vérification</h2>
+  <div class="card">
+    <div class="preview">
+      <div class="cover" id="pCover">N°</div>
+      <div style="flex:1;min-width:220px">
+        <span class="tag" id="pTag">Édition en cours</span>
+        <div style="font:800 22px var(--ui);margin:8px 0 4px" id="pTitle">N°</div>
+        <div id="pResume" style="color:#33404f"></div>
+        <div class="hint" id="pLinks" style="margin-top:8px"></div>
+      </div>
+    </div>
+    <div id="result"></div>
+    <div class="row"><button class="btn p" id="gen">Vérifier et préparer le fichier</button></div>
+  </div>
+
+  <div id="publish" class="hidden">
+    <h2><span>5</span>Publier</h2>
+    <div class="card">
+      <ol class="steps">
+        <li id="stepCover"><b>Déposer la couverture</b> : <a href="https://github.com/comazur-lemag/comazur-lemag.github.io/upload/main/assets/couvertures" target="_blank" rel="noopener">ouvrir le dossier des couvertures sur GitHub</a>, glisser le fichier <b id="sName"></b> téléchargé à l'étape 3, puis cliquer sur « Commit changes ».</li>
+        <li><b>Copier le nouveau fichier</b> : <button class="btn s" id="copy" style="padding:7px 14px;font-size:13px">Copier</button> <span class="hint" id="copied"></span></li>
+        <li><b>Le coller dans GitHub</b> : <a href="https://github.com/comazur-lemag/comazur-lemag.github.io/edit/main/data/editions.json" target="_blank" rel="noopener">ouvrir editions.json en modification</a>, tout sélectionner (Ctrl+A), coller (Ctrl+V), puis « Commit changes ».</li>
+        <li><b>Vérifier</b> : GitHub contrôle le fichier puis publie le site en une à deux minutes. <a href="https://github.com/comazur-lemag/comazur-lemag.github.io/actions" target="_blank" rel="noopener">Suivre la vérification</a> (pastille verte = publié, rouge = rien n'a changé sur le site, le détail de l'erreur s'affiche).</li>
+      </ol>
+      <pre id="out"></pre>
+    </div>
+  </div>
+</main>
+
+<script>
+const MOIS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const $=id=>document.getElementById(id);
+let eds=[],cover=null,mode='new';
+MOIS.forEach((m,i)=>$('mois').insertAdjacentHTML('beforeend',`<option value="${i+1}">${m}</option>`));
+const pad=n=>String(n).padStart(2,'0');
+const idOf=n=>'n'+pad(n);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function cleanDrive(u){u=(u||'').trim();if(!u)return '';const m=u.match(/[-\w]{25,}/);return /drive\.google\.com/.test(u)&&m?`https://drive.google.com/file/d/${m[0]}/view`:u;}
+
+fetch('data/editions.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{eds=d.sort((a,b)=>b.numero-a.numero);fillPick();resetNew();})
+ .catch(()=>{$('result').innerHTML='<div class="box err">Impossible de lire le fichier des éditions. Recharge la page.</div>';});
+
+function fillPick(){$('pick').innerHTML=eds.map(e=>`<option value="${e.id}">N°${e.numero} – ${esc(e.libelle_date)}${e.statut==='courante'?' (en cours)':''}</option>`).join('');}
+function cur(){return eds.find(e=>e.statut==='courante');}
+function resetNew(){
+  const max=Math.max(0,...eds.map(e=>e.numero));$('numero').value=max+1;
+  const d=new Date();$('mois').value=d.getMonth()+1;$('annee').value=d.getFullYear();
+  ['resume','heyzine','pdf'].forEach(k=>$(k).value='');$('pages').value='';$('stats').checked=true;$('courante').checked=true;
+  update();
+}
+function loadEdit(){
+  const e=eds.find(x=>x.id===$('pick').value);if(!e)return;
+  $('numero').value=e.numero;const[y,m]=e.date_publication.split('-');$('annee').value=+y;$('mois').value=+m;
+  $('resume').value=e.resume||'';$('heyzine').value=e.heyzine||'';$('pdf').value=e.pdf||'';$('pages').value=e.pages||'';$('stats').checked=!!e.statistiques;
+  update();
+}
+document.querySelectorAll('#modes input').forEach(r=>r.onchange=()=>{
+  mode=r.value;document.querySelectorAll('.choice').forEach(c=>c.classList.toggle('on',c.contains(document.querySelector('#modes input:checked'))));
+  $('pickWrap').classList.toggle('hidden',mode!=='edit');$('courWrap').classList.toggle('hidden',mode==='edit');
+  $('numero').disabled=mode==='edit';$('publish').classList.add('hidden');$('result').innerHTML='';
+  cover=null;$('file').value='';$('dl').classList.add('hidden');
+  mode==='edit'?loadEdit():resetNew();
+});
+$('pick').onchange=loadEdit;
+['numero','mois','annee','pages','resume','heyzine','pdf','stats','courante'].forEach(k=>$(k).addEventListener('input',()=>{$('publish').classList.add('hidden');update();}));
+
+function update(){
+  $('count').textContent=$('resume').value.length;
+  const n=+$('numero').value||'?',lib=MOIS[$('mois').value-1]+' '+$('annee').value;
+  const editing=mode==='edit'?eds.find(x=>x.id===$('pick').value):null;
+  const statut=editing?editing.statut:($('courante').checked?'courante':'archive');
+  $('pTitle').textContent=`N°${n} – ${lib}`;
+  $('pTag').textContent=statut==='courante'?'Édition en cours':'Archive';$('pTag').className='tag'+(statut==='courante'?'':' a');
+  $('pResume').textContent=$('resume').value||'Résumé à saisir';
+  const hz=$('heyzine').value.trim(),pdf=cleanDrive($('pdf').value);
+  $('pLinks').textContent=statut==='courante'?(hz?'« Lire » ouvrira le flipbook Heyzine.':pdf?'« Lire » ouvrira le PDF (en attendant Heyzine).':'Aucun lien de lecture pour l’instant.'):(pdf?'Le clic ouvrira le PDF.':'Sans PDF, l’archive ne pourra pas être ouverte.');
+  const src=cover?cover.url:(editing&&editing.couverture?editing.couverture:null);
+  $('pCover').innerHTML=src?`<img src="${src}" alt="">`:'N°'+n;
+  const old=cur();const box=$('prevArchive');
+  if(mode==='new'&&$('courante').checked&&old){
+    box.classList.remove('hidden');
+    box.innerHTML=`Le <b>N°${old.numero} – ${esc(old.libelle_date)}</b> passera en archive.`+(old.pdf?' Son PDF est déjà renseigné : il restera consultable.':`<br>Il n'a pas encore de lien PDF : <input type="url" id="oldPdf" placeholder="Lien Drive du PDF du N°${old.numero}" style="margin-top:8px">`);
+    const o=$('oldPdf');if(o)o.oninput=()=>$('publish').classList.add('hidden');
+  }else box.classList.add('hidden');
+  if(mode==='new'){const nm=idOf(n)+'.jpg';$('dlName').textContent=nm;$('sName').textContent=nm;}
+}
+
+$('file').onchange=()=>{
+  const f=$('file').files[0];if(!f)return;
+  if(!f.type.startsWith('image/')){$('coverHint').textContent='Choisis une image JPG ou PNG.';return;}
+  const im=new Image();im.onload=()=>{
+    const H=Math.min(1200,im.height),W=Math.round(im.width*H/im.height),c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(im,0,0,W,H);
+    c.toBlob(b=>{cover={blob:b,url:URL.createObjectURL(b)};const nm=idOf(+$('numero').value)+'.jpg';$('dlName').textContent=nm;$('sName').textContent=nm;
+      $('dl').classList.remove('hidden');$('coverHint').textContent=`Image prête (${W}×${H} px). Télécharge-la : tu la déposeras sur GitHub à l'étape 5.`;
+      if(im.width/im.height<.6||im.width/im.height>.8)$('coverHint').textContent+=' Attention, son format ne ressemble pas à une couverture de magazine.';
+      update();},'image/jpeg',.88);
+  };im.src=URL.createObjectURL(f);
+};
+$('dl').onclick=()=>{if(!cover)return;const a=document.createElement('a');a.href=cover.url;a.download=idOf(+$('numero').value)+'.jpg';a.click();};
+
+function setMsg(k,m){const el=$('m-'+k);if(el)el.textContent=m||'';}
+$('gen').onclick=()=>{
+  ['numero','date','pages','resume','heyzine','pdf'].forEach(k=>setMsg(k,''));
+  const errs=[];const n=+$('numero').value,mo=+$('mois').value,y=+$('annee').value,pages=$('pages').value?+$('pages').value:undefined;
+  const resume=$('resume').value.trim(),hz=$('heyzine').value.trim(),pdf=cleanDrive($('pdf').value);
+  if(!Number.isInteger(n)||n<1){setMsg('numero','Indique un numéro (nombre entier).');errs.push(1);}
+  else if(mode==='new'&&eds.some(e=>e.numero===n)){setMsg('numero',`Le N°${n} existe déjà. Pour le changer, choisis « Modifier une édition existante ».`);errs.push(1);}
+  if(!(y>=2025&&y<=2100)){setMsg('date','Indique une année valide.');errs.push(1);}
+  if(pages!==undefined&&!(Number.isInteger(pages)&&pages>0)){setMsg('pages','Nombre entier attendu.');errs.push(1);}
+  if(resume.length<10){setMsg('resume','Écris un résumé d’au moins une phrase.');errs.push(1);}
+  if(hz&&!/^https:\/\/([a-z0-9-]+\.)?heyzine\.com\//.test(hz)){setMsg('heyzine','Le lien doit commencer par https://heyzine.com/');errs.push(1);}
+  if(pdf&&!/^https:\/\/drive\.google\.com\//.test(pdf)){setMsg('pdf','Le lien doit être un lien Google Drive.');errs.push(1);}
+  const oldIn=$('oldPdf');const oldPdf=oldIn?cleanDrive(oldIn.value):'';
+  if(oldPdf&&!/^https:\/\/drive\.google\.com\//.test(oldPdf))errs.push('old');
+  if(mode==='new'&&!cover)errs.push('cover');
+  if(errs.length){
+    $('result').innerHTML='<div class="box err">'+(errs.includes('cover')?'Ajoute l’image de couverture à l’étape 3. ':'')+(errs.includes('old')?'Le lien PDF de l’ancienne édition n’est pas un lien Google Drive. ':'')+'Corrige les champs signalés en rouge, puis clique de nouveau.</div>';
+    $('publish').classList.add('hidden');return;
+  }
+  let next=JSON.parse(JSON.stringify(eds));
+  const fields={date_publication:`${y}-${pad(mo)}`,libelle_date:`${MOIS[mo-1]} ${y}`,resume,heyzine:hz,pdf,statistiques:$('stats').checked};
+  if(pages!==undefined)fields.pages=pages;
+  if(mode==='new'){
+    const asCur=$('courante').checked;
+    if(asCur)next.forEach(e=>{if(e.statut==='courante'){e.statut='archive';if(!e.pdf&&oldPdf)e.pdf=oldPdf;}});
+    next.push({id:idOf(n),numero:n,...fields,statut:asCur?'courante':'archive',couverture:`assets/couvertures/${idOf(n)}.jpg`});
+  }else{
+    const e=next.find(x=>x.id===$('pick').value);Object.assign(e,fields);if(pages===undefined)delete e.pages;
+  }
+  next.sort((a,b)=>b.numero-a.numero);
+  next=next.map(e=>({id:e.id,numero:e.numero,date_publication:e.date_publication,libelle_date:e.libelle_date,statut:e.statut,resume:e.resume,couverture:e.couverture,heyzine:e.heyzine||'',pdf:e.pdf||'',...(e.pages?{pages:e.pages}:{}),statistiques:!!e.statistiques}));
+  const warns=[];
+  next.forEach(e=>{if(e.statut==='archive'&&!e.pdf)warns.push(`N°${e.numero} : archive sans PDF, elle ne pourra pas être ouverte.`);if(e.statut==='courante'&&!e.heyzine&&!e.pdf)warns.push(`N°${e.numero} : édition en cours sans lien de lecture.`);});
+  $('out').textContent=JSON.stringify(next,null,2)+'\n';
+  $('result').innerHTML='<div class="box ok">Tout est correct. Le fichier est prêt : suis les étapes ci-dessous.</div>'+(warns.length?'<div class="box warn">'+warns.map(esc).join('<br>')+'</div>':'');
+  $('stepCover').classList.toggle('hidden',mode==='edit'&&!cover);
+  $('publish').classList.remove('hidden');$('publish').scrollIntoView({behavior:'smooth'});
+};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').textContent);$('copied').textContent='Copié ✓';}catch(e){const r=document.createRange();r.selectNodeContents($('out'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copied').textContent='Sélectionné : fais Ctrl+C';}};
+</script>
+</body>
+</html>
