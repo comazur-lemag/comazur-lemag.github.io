@@ -42,6 +42,10 @@ html,body{margin:0;background:var(--cream);color:var(--navy);font-family:var(--u
 .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;background:linear-gradient(160deg,#123b6d,#0c2340 60%,#0a1a30)}
 .ph .n{font:800 60px var(--ui);line-height:1}
 .ph .d{font:600 15px var(--ui);letter-spacing:.12em;text-transform:uppercase;margin-top:8px;color:#ffb36b}
+.htitle{position:absolute;left:92px;top:196px;width:400px;margin:0;pointer-events:none;color:var(--navy);line-height:1}
+.htitle .a{display:block;font:700 64px var(--ui);letter-spacing:-.01em}
+.htitle .b{display:block;font:400 92px 'Kaushan Script',cursive;color:var(--orange);margin:-2px 0 0 58px;position:relative}
+.htitle .b:before{content:"";position:absolute;left:-58px;top:58%;width:48px;height:5px;border-radius:4px;background:var(--orange);transform:rotate(-8deg)}
 .tagline{position:absolute;right:120px;top:31px;font:700 12.5px var(--ui);letter-spacing:.16em;text-transform:uppercase;color:#1d2330;white-space:nowrap;pointer-events:none}
 .plq{position:absolute;left:751px;top:541px;width:214px;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center}
 .plq b{font:600 17px var(--ui);color:#ffd56c;letter-spacing:.02em;text-shadow:0 0 10px rgba(255,170,60,.9),0 1px 2px rgba(80,30,0,.7)}
@@ -116,7 +120,7 @@ footer img{width:84px;height:auto;mix-blend-mode:multiply}
  </div>
  <div id="mob">
    <div class="m-head"><div class="logo" aria-label="COM AZUR Le Mag"><div class="t">COM AZUR</div><div class="s">Le Mag</div></div></div>
-   <div class="m-title" aria-hidden="true"><div class="t">COM AZUR</div><div class="s">Le Mag</div><div class="k">TOUS LES NUMÉROS</div></div>
+   <div class="m-title" aria-hidden="true"><div class="t">Tous les</div><div class="s">numéros</div></div>
    <div class="m-win" id="mwin" role="region" aria-label="Dernière édition"></div>
    <div class="m-btn"><button class="p" data-act="read">Lire le dernier numéro →</button><button class="g" data-act="all">Explorer la bibliothèque</button></div>
    <section class="m-lib" id="bibliotheque-m" aria-label="Notre bibliothèque">
@@ -134,7 +138,7 @@ footer img{width:84px;height:auto;mix-blend-mode:multiply}
 
 <script src="assets/stats.js"></script>
 <script>
-const DECOR='assets/decor-vide.jpg';
+const DECOR='assets/decor-accueil.jpg';
 const SLOTS=[[[1230,188],[1328,185],[1322,330],[1228,336]],[[1362,168],[1465,166],[1462,322],[1353,328]],[[1508,154],[1630,140],[1626,318],[1500,322]],
  [[1228,372],[1328,372],[1325,526],[1226,528]],[[1362,366],[1466,366],[1462,532],[1350,534]],[[1510,358],[1630,358],[1628,544],[1494,542]]];
 let eds=[],cur=0;
@@ -154,7 +158,7 @@ function hot(st,x,y,w,h,lbl,fn,round){const b=document.createElement('button');b
 function stage(){
   const st=document.createElement('div');st.className='stage';
   st.innerHTML=`<img class="bg" src="${DECOR}" alt=""><div class="halo" aria-hidden="true"></div>
-   <div class="tagline">Une vision, des talents, un magazine...</div>
+   <div class="htitle" aria-hidden="true"><span class="a">Tous les</span><span class="b">numéros</span></div><div class="tagline">Une vision, des talents, un magazine...</div>
    <div class="feat" role="button" tabindex="0"></div><div class="plq" aria-live="polite"><b></b><span></span></div><div class="dots"></div><div class="shelves"></div>`;
   hot(st,643,355,54,54,'Édition précédente',()=>go(cur-1),1);
   hot(st,1059,355,54,54,'Édition suivante',()=>go(cur+1),1);
