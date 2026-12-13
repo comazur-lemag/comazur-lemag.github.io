@@ -46,6 +46,7 @@ html,body{margin:0;background:var(--cream);color:var(--navy);font-family:var(--u
 .blogo{position:absolute;left:92px;top:20px;pointer-events:none;color:var(--navy);display:inline-block}
 .blogo .t{display:block;font:400 40px/1 'Playfair Display',Georgia,serif;letter-spacing:-.01em}
 .blogo .s{display:block;font:italic 500 33px/1 var(--ui);color:var(--orange);text-align:right;margin-top:4px}
+.cam{position:absolute;left:622px;top:436px;height:150px;width:auto;pointer-events:none;filter:drop-shadow(0 6px 5px rgba(60,25,0,.45))}
 .htitle{position:absolute;left:92px;top:196px;width:400px;margin:0;pointer-events:none;color:var(--navy);line-height:1}
 .htitle .a{display:block;font:700 64px var(--ui);letter-spacing:-.01em}
 .htitle .b{display:block;font:400 92px 'Kaushan Script',cursive;color:var(--orange);margin:-2px 0 0 58px;position:relative}
@@ -162,7 +163,7 @@ function stage(){
   const st=document.createElement('div');st.className='stage';
   st.innerHTML=`<img class="bg" src="${DECOR}" alt=""><div class="halo" aria-hidden="true"></div>
    <div class="blogo" aria-hidden="true"><span class="t">COM AZUR</span><span class="s">le Mag</span></div><div class="htitle" aria-hidden="true"><span class="a">Tous les</span><span class="b">numéros</span></div><div class="tagline">Une vision, des talents, un magazine...</div>
-   <div class="feat" role="button" tabindex="0"></div><div class="plq" aria-live="polite"><b></b><span></span></div><div class="dots"></div><div class="shelves"></div>`;
+   <div class="feat" role="button" tabindex="0"></div><img class="cam" src="assets/cameleon.png" alt=""><div class="plq" aria-live="polite"><b></b><span></span></div><div class="dots"></div><div class="shelves"></div>`;
   hot(st,643,355,54,54,'Édition précédente',()=>go(cur-1),1);
   hot(st,1059,355,54,54,'Édition suivante',()=>go(cur+1),1);
   hot(st,95,488,307,54,'Lire le dernier numéro',()=>act('read'));
