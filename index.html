@@ -52,9 +52,12 @@ html,body{margin:0;background:var(--cream);color:var(--navy);font-family:var(--u
 .htitle .b{display:block;font:400 92px 'Kaushan Script',cursive;color:var(--orange);margin:-2px 0 0 58px;position:relative}
 .htitle .b:before{content:"";position:absolute;left:-58px;top:58%;width:48px;height:5px;border-radius:4px;background:var(--orange);transform:rotate(-8deg)}
 .tagline{position:absolute;right:120px;top:31px;font:700 12.5px var(--ui);letter-spacing:.16em;text-transform:uppercase;color:#1d2330;white-space:nowrap;pointer-events:none}
-.plq{position:absolute;left:751px;top:541px;width:214px;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center}
-.plq b{font:600 17px var(--ui);color:#ffd56c;letter-spacing:.02em;text-shadow:0 0 10px rgba(255,170,60,.9),0 1px 2px rgba(80,30,0,.7)}
-.plq span{font:600 17px var(--ui);color:#fff;margin-top:2px;text-shadow:0 0 8px rgba(255,170,60,.8),0 1px 2px rgba(80,30,0,.8)}
+.plq{position:absolute;left:736px;top:536px;width:236px;height:62px;display:flex;align-items:center;justify-content:space-between;gap:6px;pointer-events:none;text-align:center}
+.plq .lg{flex:none;height:36px;width:auto;filter:drop-shadow(0 0 3px rgba(255,255,255,.85)) drop-shadow(0 1px 1px rgba(80,30,0,.35));opacity:.96}
+.plq .tx{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
+.plq .mc{flex:none;height:44px;width:auto;margin-bottom:-4px;filter:drop-shadow(0 2px 2px rgba(60,25,0,.45))}
+.plq b{font:600 12.5px var(--ui);color:#ffd56c;letter-spacing:.03em;white-space:nowrap;text-shadow:0 0 10px rgba(255,170,60,.9),0 1px 2px rgba(80,30,0,.7)}
+.plq span{font:600 12.5px var(--ui);color:#fff;margin-top:2px;white-space:nowrap;text-shadow:0 0 8px rgba(255,170,60,.8),0 1px 2px rgba(80,30,0,.8)}
 .dots{position:absolute;left:0;top:641px;width:1672px;display:flex;justify-content:center;gap:14px}
 .dot{width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);cursor:pointer;border:0;padding:0}
 .dot.on{background:var(--orange)}
@@ -167,7 +170,7 @@ function stage(){
   const st=document.createElement('div');st.className='stage';
   st.innerHTML=`<img class="bg" src="${DECOR}" alt=""><div class="halo" aria-hidden="true"></div>
    <div class="blogo" aria-hidden="true"><span class="t">COM AZUR</span><span class="s">le Mag</span></div><div class="htitle" aria-hidden="true"><span class="a">Tous les</span><span class="b">numéros</span></div><div class="tagline">Une vision, des talents, un magazine...</div>
-   <div class="feat" role="button" tabindex="0"></div><img class="cam" src="assets/cameleon.png" alt=""><div class="plq" aria-live="polite"><b></b><span></span></div><div class="dots"></div><div class="shelves"></div>`;
+   <div class="feat" role="button" tabindex="0"></div><div class="plq"><img class="lg" src="assets/logo-neven-chevalet.png" alt="Neven Campus Skale"><div class="tx" aria-live="polite"><b></b><span></span></div><img class="mc" src="assets/cameleon.png" alt=""></div><div class="dots"></div><div class="shelves"></div>`;
   hot(st,643,355,54,54,'Édition précédente',()=>go(cur-1),1);
   hot(st,1059,355,54,54,'Édition suivante',()=>go(cur+1),1);
   hot(st,95,488,307,54,'Lire le dernier numéro',()=>act('read'));
