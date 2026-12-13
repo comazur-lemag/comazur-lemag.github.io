@@ -29,7 +29,7 @@ html,body{margin:0;background:var(--cream);color:var(--navy);font-family:var(--u
 #heroD{position:relative;overflow:hidden;max-width:1672px;margin:0 auto}
 .stage{position:absolute;left:0;top:0;width:1672px;height:690px;transform-origin:0 0}
 .stage>img.bg{position:absolute;inset:0;width:1672px;height:690px;display:block;user-select:none;-webkit-user-drag:none}
-.feat{position:absolute;left:740px;top:119px;width:284px;height:403px;overflow:hidden;border-radius:2px;transition:opacity .35s;background:#0c2340;cursor:pointer}
+.feat{position:absolute;left:0;top:0;width:284px;height:403px;transform-origin:0 0;overflow:hidden;border-radius:2px;transition:opacity .35s;background:#0c2340;cursor:pointer}
 .feat img{width:100%;height:100%;object-fit:cover;display:block}
 .feat:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.2),rgba(255,255,255,0) 38%,rgba(255,255,255,0) 72%,rgba(255,255,255,.07));pointer-events:none}
 .feat.fade{opacity:.15}
@@ -145,6 +145,8 @@ footer img{width:84px;height:auto;mix-blend-mode:multiply}
 <script src="assets/stats.js"></script>
 <script>
 const DECOR='assets/decor-accueil.jpg';
+// Coins intérieurs du présentoir dans le décor (haut gauche, haut droit, bas droit, bas gauche) : la couverture suit sa perspective
+const FEAT=[[740,153],[1019,119],[1018,522],[740,516]];
 const SLOTS=[[[1235,205],[1328,192],[1329,334],[1230,340]],
  [[1359,188],[1460,173],[1463,327],[1355,333]],
  [[1506,167],[1615,151],[1621,319],[1503,325]],
@@ -178,7 +180,7 @@ function stage(){
   hot(st,664,10,141,56,'Bibliothèque',()=>act('all'));
   hot(st,848,10,104,56,'Archives',()=>location.href='bibliotheque.html?statut=archive');
   hot(st,993,10,111,56,'À propos',()=>location.href='apropos.html');
-  const f=st.querySelector('.feat');f.onclick=()=>ouvrir(eds[cur]);f.onkeydown=e=>{if(e.key==='Enter')ouvrir(eds[cur]);};
+  const f=st.querySelector('.feat');f.style.transform=matrix3d(284,403,FEAT);f.onclick=()=>ouvrir(eds[cur]);f.onkeydown=e=>{if(e.key==='Enter')ouvrir(eds[cur]);};
   return st;
 }
 const heroD=document.getElementById('heroD'),sd=stage();heroD.appendChild(sd);
