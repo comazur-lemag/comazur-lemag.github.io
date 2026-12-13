@@ -32,6 +32,13 @@ html,body{margin:0;background:var(--cream);color:var(--navy);font-family:var(--u
 .feat img{width:100%;height:100%;object-fit:cover;display:block}
 .feat:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.2),rgba(255,255,255,0) 38%,rgba(255,255,255,0) 72%,rgba(255,255,255,.07));pointer-events:none}
 .feat.fade{opacity:.15}
+.feat:before{content:"";position:absolute;top:-10%;left:-75%;width:55%;height:120%;z-index:2;pointer-events:none;background:linear-gradient(105deg,rgba(255,215,0,0) 0%,rgba(255,236,170,.10) 30%,rgba(255,246,215,.75) 50%,rgba(255,236,170,.10) 70%,rgba(255,215,0,0) 100%);transform:skewX(-18deg);mix-blend-mode:screen;animation:reflet 7s ease-in-out 1.5s infinite}
+@keyframes reflet{0%{left:-75%}20%{left:130%}100%{left:130%}}
+.halo{position:absolute;left:640px;top:430px;width:480px;height:230px;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse at 50% 58%,rgba(255,225,140,.95) 0%,rgba(255,190,80,.55) 30%,rgba(255,160,50,.18) 55%,rgba(255,150,40,0) 72%);mix-blend-mode:screen;filter:blur(8px);animation:halo 4.5s ease-in-out infinite}
+@keyframes halo{0%,100%{opacity:.15;transform:scale(.92)}50%{opacity:.9;transform:scale(1.05)}}
+.feat{animation:lueur 4.5s ease-in-out infinite}
+@keyframes lueur{0%,100%{box-shadow:0 0 6px rgba(255,200,90,.15)}50%{box-shadow:0 0 26px 4px rgba(255,205,100,.7)}}
+@media (prefers-reduced-motion:reduce){.feat{animation:none}.feat:before{animation:none;display:none}.halo{animation:none;opacity:.55}}
 .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;background:linear-gradient(160deg,#123b6d,#0c2340 60%,#0a1a30)}
 .ph .n{font:800 60px var(--ui);line-height:1}
 .ph .d{font:600 15px var(--ui);letter-spacing:.12em;text-transform:uppercase;margin-top:8px;color:#ffb36b}
@@ -146,7 +153,7 @@ function matrix3d(w,h,q){
 function hot(st,x,y,w,h,lbl,fn,round){const b=document.createElement('button');b.className='hot'+(round?' round':'');b.setAttribute('aria-label',lbl);b.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;b.onclick=fn;st.appendChild(b);}
 function stage(){
   const st=document.createElement('div');st.className='stage';
-  st.innerHTML=`<img class="bg" src="${DECOR}" alt="">
+  st.innerHTML=`<img class="bg" src="${DECOR}" alt=""><div class="halo" aria-hidden="true"></div>
    <div class="tagline">Une vision, des talents, un magazine...</div>
    <div class="feat" role="button" tabindex="0"></div><div class="plq" aria-live="polite"><b></b><span></span></div><div class="dots"></div><div class="shelves"></div>`;
   hot(st,643,355,54,54,'Édition précédente',()=>go(cur-1),1);
