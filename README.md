@@ -35,7 +35,7 @@ Modèle d'une édition :
 }
 ```
 
-Une seule édition doit avoir le statut `courante`. Le champ `statistiques` vaut `true` à partir du N°4 ; les N°1 à 3, antérieurs à KAMELEO, sont à `false` et ne seront pas comptés dans les statistiques. Attention aux virgules entre les éditions.
+Une seule édition doit avoir le statut `courante`. Heyzine ne porte qu'un seul flipbook : seule l'édition en cours a un lien `heyzine`, les archives s'ouvrent en PDF (la page d'administration retire et reprend le lien automatiquement lors de la bascule). Le champ `statistiques` vaut `true` à partir du N°4 ; les N°1 à 3, antérieurs à KAMELEO, sont à `false` et ne seront pas comptés dans les statistiques. Attention aux virgules entre les éditions.
 
 ## Contenu du dépôt
 

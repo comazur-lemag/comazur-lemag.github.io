@@ -80,7 +80,7 @@ ol.steps a{color:var(--orange);font-weight:600}
       <div><label class="f" for="annee">Année</label><input type="number" id="annee" min="2025" max="2100" step="1"><div class="msg" id="m-date"></div></div>
       <div><label class="f" for="pages">Nombre de pages</label><input type="number" id="pages" min="1" step="1"><div class="msg" id="m-pages"></div></div>
       <div class="full"><label class="f" for="resume">Résumé (une ou deux phrases)</label><textarea id="resume" maxlength="400" placeholder="Les rubriques et les sujets forts du numéro"></textarea><div class="hint"><span id="count">0</span> / 400 caractères</div><div class="msg" id="m-resume"></div></div>
-      <div class="full"><label class="f" for="heyzine">Lien Heyzine <span style="font-weight:500">(si le numéro est sur Heyzine)</span></label><input type="url" id="heyzine" placeholder="https://heyzine.com/flip-book/…"><div class="msg" id="m-heyzine"></div></div>
+      <div class="full"><label class="f" for="heyzine">Lien Heyzine <span style="font-weight:500">(uniquement pour l’édition en cours)</span></label><input type="url" id="heyzine" placeholder="https://heyzine.com/flip-book/…"><div class="msg" id="m-heyzine"></div></div>
       <div class="full"><label class="f" for="pdf">Lien du PDF sur Google Drive</label><input type="url" id="pdf" placeholder="Colle le lien de partage du fichier"><div class="hint">Le fichier doit être dans le dossier « COM AZUR Le Mag – PDF publics ». N'importe quel lien de partage Drive est accepté, il est nettoyé automatiquement.</div><div class="msg" id="m-pdf"></div></div>
       <div class="full" id="statsWrap"><label class="check"><input type="checkbox" id="stats" checked>Compter cette édition dans les statistiques</label></div>
       <div class="full" id="courWrap"><label class="check"><input type="checkbox" id="courante" checked>Elle devient l'édition en cours (affichée sur le présentoir)</label></div>
@@ -143,6 +143,7 @@ function resetNew(){
   const max=Math.max(0,...eds.map(e=>e.numero));$('numero').value=max+1;
   const d=new Date();$('mois').value=d.getMonth()+1;$('annee').value=d.getFullYear();
   ['resume','heyzine','pdf'].forEach(k=>$(k).value='');$('pages').value='';$('stats').checked=true;$('courante').checked=true;
+  const c=cur();if(c&&c.heyzine)$('heyzine').value=c.heyzine;
   update();
 }
 function loadEdit(){
@@ -176,7 +177,7 @@ function update(){
   const old=cur();const box=$('prevArchive');
   if(mode==='new'&&$('courante').checked&&old){
     box.classList.remove('hidden');
-    box.innerHTML=`Le <b>N°${old.numero} – ${esc(old.libelle_date)}</b> passera en archive.`+(old.pdf?' Son PDF est déjà renseigné : il restera consultable.':`<br>Il n'a pas encore de lien PDF : <input type="url" id="oldPdf" placeholder="Lien Drive du PDF du N°${old.numero}" style="margin-top:8px">`);
+    box.innerHTML=`Le <b>N°${old.numero} – ${esc(old.libelle_date)}</b> passera en archive et s’ouvrira en PDF. Heyzine ne porte qu’un flipbook : son lien Heyzine est retiré et repris pour le nouveau numéro (à modifier si l’adresse change).`+(old.pdf?' Son PDF est déjà renseigné : il restera consultable.':`<br>Il n'a pas encore de lien PDF : <input type="url" id="oldPdf" placeholder="Lien Drive du PDF du N°${old.numero}" style="margin-top:8px">`);
     const o=$('oldPdf');if(o)o.oninput=()=>$('publish').classList.add('hidden');
   }else box.classList.add('hidden');
   if(mode==='new'){const nm=idOf(n)+'.jpg';$('dlName').textContent=nm;$('sName').textContent=nm;}
@@ -207,6 +208,8 @@ $('gen').onclick=()=>{
   if(resume.length<10){setMsg('resume','Écris un résumé d’au moins une phrase.');errs.push(1);}
   if(hz&&!/^https:\/\/([a-z0-9-]+\.)?heyzine\.com\//.test(hz)){setMsg('heyzine','Le lien doit commencer par https://heyzine.com/');errs.push(1);}
   if(pdf&&!/^https:\/\/drive\.google\.com\//.test(pdf)){setMsg('pdf','Le lien doit être un lien Google Drive.');errs.push(1);}
+  const ed=mode==='edit'?eds.find(x=>x.id===$('pick').value):null;
+  if(ed&&ed.statut!=='courante'&&hz){setMsg('heyzine','Heyzine ne porte que l’édition en cours : laisse ce champ vide pour une archive.');errs.push(1);}
   const oldIn=$('oldPdf');const oldPdf=oldIn?cleanDrive(oldIn.value):'';
   if(oldPdf&&!/^https:\/\/drive\.google\.com\//.test(oldPdf))errs.push('old');
   if(mode==='new'&&!cover)errs.push('cover');
@@ -219,7 +222,8 @@ $('gen').onclick=()=>{
   if(pages!==undefined)fields.pages=pages;
   if(mode==='new'){
     const asCur=$('courante').checked;
-    if(asCur)next.forEach(e=>{if(e.statut==='courante'){e.statut='archive';if(!e.pdf&&oldPdf)e.pdf=oldPdf;}});
+    if(asCur)next.forEach(e=>{if(e.statut==='courante'){e.statut='archive';e.heyzine='';if(!e.pdf&&oldPdf)e.pdf=oldPdf;}});
+    if(!asCur&&hz){$('result').innerHTML='<div class="box err">Un lien Heyzine n’est possible que pour l’édition en cours : coche « Elle devient l’édition en cours » ou vide le lien.</div>';$('publish').classList.add('hidden');return;}
     next.push({id:idOf(n),numero:n,...fields,statut:asCur?'courante':'archive',couverture:`assets/couvertures/${idOf(n)}.jpg`});
   }else{
     const e=next.find(x=>x.id===$('pick').value);Object.assign(e,fields);if(pages===undefined)delete e.pages;

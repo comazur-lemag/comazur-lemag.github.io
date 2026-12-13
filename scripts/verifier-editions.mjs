@@ -45,6 +45,7 @@ editions.forEach((e, i) => {
   if (!/^assets\/couvertures\/n\d{2,}\.(jpg|jpeg|png|webp)$/.test(e.couverture || '')) err('"couverture" doit ressembler à "assets/couvertures/n05.jpg".');
   else if (!existsSync(e.couverture)) err(`l'image de couverture "${e.couverture}" n'a pas été déposée dans le dépôt.`);
   if (e.heyzine && !/^https:\/\/([a-z0-9-]+\.)?heyzine\.com\//.test(e.heyzine)) err('"heyzine" doit être un lien https://heyzine.com/…');
+  if (e.heyzine && e.statut !== 'courante') err('seule l\'édition en cours peut avoir un lien Heyzine (Heyzine ne porte qu\'un seul flipbook) : vide ce champ.');
   if (e.pdf && !/^https:\/\/drive\.google\.com\//.test(e.pdf)) err('"pdf" doit être un lien https://drive.google.com/…');
   if (typeof e.statistiques !== 'boolean') err('"statistiques" doit valoir true ou false (sans guillemets).');
   if (e.pages !== undefined && !(Number.isInteger(e.pages) && e.pages > 0)) err('"pages" doit être un nombre entier.');
