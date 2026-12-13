@@ -2,7 +2,7 @@
 
 Bibliothèque numérique du magazine des étudiants de Neven Campus Skale Mandelieu.
 
-Site : https://olivierpoirson.github.io/comazur-lemag/
+Site : https://comazur-lemag.github.io/
 
 ## Ajouter ou mettre à jour une édition
 
