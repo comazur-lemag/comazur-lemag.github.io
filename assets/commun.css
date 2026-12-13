@@ -1,4 +1,4 @@
-:root{--navy:#0c2340;--orange:#f47a1f;--cream:#fdf1ea;--line:rgba(12,35,64,.12);--ui:'Montserrat',system-ui,sans-serif;--script:'Kaushan Script',cursive}
+:root{--navy:#0c2340;--orange:#f47a1f;--cream:#fdf1ea;--line:rgba(12,35,64,.12);--ui:'Comfortaa',system-ui,sans-serif;--script:'Kaushan Script',cursive}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--cream);color:var(--navy);font:500 16px/1.55 var(--ui)}
 a{color:inherit}
