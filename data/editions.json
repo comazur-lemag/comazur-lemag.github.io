@@ -1,0 +1,14 @@
+[
+  {
+    "id": "n04",
+    "numero": 4,
+    "date_publication": "2026-12",
+    "libelle_date": "Décembre 2026",
+    "statut": "courante",
+    "resume": "Six rubriques : Pro'jet (formations et métiers), À table ! (recettes de fêtes), L'élan sportif, Mode On (automne-hiver 2026-2027), Octobre rose et À vos agendas ! sur la Côte d'Azur.",
+    "couverture": "assets/couvertures/n04.jpg",
+    "heyzine": "",
+    "pdf": "",
+    "pages": 30
+  }
+]
