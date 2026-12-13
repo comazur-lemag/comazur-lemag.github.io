@@ -81,7 +81,7 @@ function liste(){
   const box=document.getElementById('liste');
   if(!sel.length){box.innerHTML='<p class="empty">Aucune édition ne correspond à ta recherche.</p>';return;}
   const groupes={};sel.forEach(e=>(groupes[CA.annee(e)]=groupes[CA.annee(e)]||[]).push(e));
-  box.innerHTML=Object.keys(groupes).sort().reverse().map(a=>`<h2 class="year">${a}</h2><div class="grid">`+groupes[a].map(e=>`
+  box.innerHTML=Object.keys(groupes).sort().reverse().map(a=>`<h2 class="year">${a}</h2><div class="grid">`+groupes[a].slice().sort((x,y)=>x.numero-y.numero).map(e=>`
     <a class="card" href="edition.html?n=${e.numero}" aria-label="${CA.esc(CA.label(e))}, voir la fiche">
       <div class="cv"><img src="${CA.esc(e.couverture)}" alt="Couverture du ${CA.esc(CA.label(e))}" loading="lazy"></div>
       <div class="meta">${e.statut==='courante'?'<span class="tag">Édition en cours</span>':'<span class="tag a">Archive</span>'}
