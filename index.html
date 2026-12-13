@@ -179,7 +179,7 @@ function render(){
     const d=st.querySelector('.dots');d.innerHTML='';
     const off=Math.max(0,eds.length-5);if(eds.length>1)eds.slice(off).forEach((x,k)=>{const b=document.createElement('button');b.className='dot'+(k+off===cur?' on':'');b.setAttribute('aria-label','Afficher le '+label(x));b.onclick=()=>go(k+off);d.appendChild(b);});
     const sh=st.querySelector('.shelves');sh.innerHTML='';
-    [...eds].reverse().slice(1,7).forEach((x,k)=>{const el=document.createElement('div');el.className='sh';el.style.width='100px';el.style.height='148px';el.style.transform=matrix3d(100,148,SLOTS[k]);
+    eds.slice(0,-1).slice(-6).forEach((x,k)=>{const el=document.createElement('div');el.className='sh';el.style.width='100px';el.style.height='148px';el.style.transform=matrix3d(100,148,SLOTS[k]);
       el.innerHTML=x.couverture?`<img src="${esc(x.couverture)}" alt="Couverture du ${esc(label(x))}" style="width:100%;height:100%;object-fit:cover;display:block">`:`<div class="ph"><div class="n" style="font-size:26px">${nn(x)}</div></div>`;
       el.onclick=()=>{ouvrir(x);cur=eds.indexOf(x);render();};sh.appendChild(el);});
   });
