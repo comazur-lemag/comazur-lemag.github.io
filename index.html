@@ -13,6 +13,7 @@
 <meta property="og:image" content="https://comazur-lemag.github.io/assets/couvertures/n04.jpg">
 <meta property="og:url" content="https://comazur-lemag.github.io/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/comfortaa@5/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/comfortaa@5/600.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/comfortaa@5/700.css">
@@ -42,6 +43,9 @@ html,body{margin:0;background:var(--cream);color:var(--navy);font-family:var(--u
 .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;background:linear-gradient(160deg,#123b6d,#0c2340 60%,#0a1a30)}
 .ph .n{font:800 60px var(--ui);line-height:1}
 .ph .d{font:600 15px var(--ui);letter-spacing:.12em;text-transform:uppercase;margin-top:8px;color:#ffb36b}
+.blogo{position:absolute;left:92px;top:20px;pointer-events:none;color:var(--navy);display:inline-block}
+.blogo .t{display:block;font:400 40px/1 'Playfair Display',Georgia,serif;letter-spacing:-.01em}
+.blogo .s{display:block;font:italic 500 33px/1 var(--ui);color:var(--orange);text-align:right;margin-top:4px}
 .htitle{position:absolute;left:92px;top:196px;width:400px;margin:0;pointer-events:none;color:var(--navy);line-height:1}
 .htitle .a{display:block;font:700 64px var(--ui);letter-spacing:-.01em}
 .htitle .b{display:block;font:400 92px 'Kaushan Script',cursive;color:var(--orange);margin:-2px 0 0 58px;position:relative}
@@ -83,10 +87,9 @@ footer{border-top:1px solid rgba(12,35,64,.12);padding:22px 40px 30px;display:fl
 footer img{width:84px;height:auto;mix-blend-mode:multiply}
 
 .m-head{display:flex;justify-content:space-between;align-items:center;padding:18px 22px}
-.logo{line-height:.85}
-.logo .t{font:800 22px var(--ui);color:var(--navy)}
-.logo .s{font:400 28px 'Kaushan Script',cursive;color:var(--orange);margin-left:22px;position:relative;display:inline-block}
-.logo .s:before{content:"";position:absolute;left:-22px;top:62%;width:26px;height:3px;border-radius:3px;background:var(--orange);transform:rotate(-8deg)}
+.logo{line-height:.85;display:inline-block}
+.logo .t{font:400 30px/1 'Playfair Display',Georgia,serif;color:var(--navy);letter-spacing:-.01em}
+.logo .s{font:italic 500 25px/1 var(--ui);color:var(--orange);text-align:right;margin-top:2px}
 .m-title{text-align:center;padding:4px 0 10px;background:linear-gradient(180deg,var(--cream),#f7dcc0)}
 .m-title .t{font:800 44px var(--ui);color:var(--navy);letter-spacing:-.02em;line-height:1}
 .m-title .s{font:400 58px 'Kaushan Script',cursive;color:var(--orange);line-height:1;margin:-4px 0 0 40px;position:relative;display:inline-block}
@@ -119,7 +122,7 @@ footer img{width:84px;height:auto;mix-blend-mode:multiply}
    </section>
  </div>
  <div id="mob">
-   <div class="m-head"><div class="logo" aria-label="COM AZUR Le Mag"><div class="t">COM AZUR</div><div class="s">Le Mag</div></div></div>
+   <div class="m-head"><div class="logo" aria-label="COM AZUR Le Mag"><div class="t">COM AZUR</div><div class="s">le Mag</div></div></div>
    <div class="m-title" aria-hidden="true"><div class="t">Tous les</div><div class="s">numéros</div></div>
    <div class="m-win" id="mwin" role="region" aria-label="Dernière édition"></div>
    <div class="m-btn"><button class="p" data-act="read">Lire le dernier numéro →</button><button class="g" data-act="all">Explorer la bibliothèque</button></div>
@@ -158,7 +161,7 @@ function hot(st,x,y,w,h,lbl,fn,round){const b=document.createElement('button');b
 function stage(){
   const st=document.createElement('div');st.className='stage';
   st.innerHTML=`<img class="bg" src="${DECOR}" alt=""><div class="halo" aria-hidden="true"></div>
-   <div class="htitle" aria-hidden="true"><span class="a">Tous les</span><span class="b">numéros</span></div><div class="tagline">Une vision, des talents, un magazine...</div>
+   <div class="blogo" aria-hidden="true"><span class="t">COM AZUR</span><span class="s">le Mag</span></div><div class="htitle" aria-hidden="true"><span class="a">Tous les</span><span class="b">numéros</span></div><div class="tagline">Une vision, des talents, un magazine...</div>
    <div class="feat" role="button" tabindex="0"></div><div class="plq" aria-live="polite"><b></b><span></span></div><div class="dots"></div><div class="shelves"></div>`;
   hot(st,643,355,54,54,'Édition précédente',()=>go(cur-1),1);
   hot(st,1059,355,54,54,'Édition suivante',()=>go(cur+1),1);
