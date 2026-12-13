@@ -156,13 +156,13 @@ function stage(){
   hot(st,664,10,141,56,'Bibliothèque',()=>act('all'));
   hot(st,848,10,104,56,'Archives',()=>act('all'));
   hot(st,993,10,111,56,'À propos',()=>toast('La page À propos arrive bientôt'));
-  const f=st.querySelector('.feat');f.onclick=()=>open(eds[cur]);f.onkeydown=e=>{if(e.key==='Enter')open(eds[cur]);};
+  const f=st.querySelector('.feat');f.onclick=()=>ouvrir(eds[cur]);f.onkeydown=e=>{if(e.key==='Enter')ouvrir(eds[cur]);};
   return st;
 }
 const heroD=document.getElementById('heroD'),sd=stage();heroD.appendChild(sd);
 const mwin=document.getElementById('mwin'),sm=stage();mwin.appendChild(sm);
 
-function open(e){
+function ouvrir(e){
   if(!e)return;
   if(e.statut==='courante'&&e.heyzine)return window.open(e.heyzine,'_blank','noopener');
   if(e.pdf)return window.open(e.pdf,'_blank','noopener');
@@ -180,17 +180,17 @@ function render(){
     const sh=st.querySelector('.shelves');sh.innerHTML='';
     eds.slice(1,7).forEach((x,k)=>{const el=document.createElement('div');el.className='sh';el.style.width='100px';el.style.height='148px';el.style.transform=matrix3d(100,148,SLOTS[k]);
       el.innerHTML=x.couverture?`<img src="${esc(x.couverture)}" alt="Couverture du ${esc(label(x))}" style="width:100%;height:100%;object-fit:cover;display:block">`:`<div class="ph"><div class="n" style="font-size:26px">${nn(x)}</div></div>`;
-      el.onclick=()=>go(eds.indexOf(x));sh.appendChild(el);});
+      el.onclick=()=>{ouvrir(x);cur=eds.indexOf(x);render();};sh.appendChild(el);});
   });
   document.querySelectorAll('[data-track]').forEach(t=>{
     t.innerHTML=eds.map((x,i)=>`<div class="card${i===cur?' on':''}" data-i="${i}" role="button" tabindex="0" aria-label="${esc(label(x))}"><div class="cv">${x.couverture?`<img src="${esc(x.couverture)}" alt="" loading="lazy">`:nn(x)}</div><p>N°${x.numero} • ${esc(x.libelle_date)}</p></div>`).join('')+
       (eds.length<3?`<p class="empty-note">Les éditions précédentes rejoindront bientôt la bibliothèque.</p>`:'');
-    t.querySelectorAll('.card').forEach(c=>{const i=+c.dataset.i;c.onclick=()=>{cur=i;render();window.scrollTo({top:0,behavior:'smooth'});};c.onkeydown=ev=>{if(ev.key==='Enter')c.onclick();};});
+    t.querySelectorAll('.card').forEach(c=>{const i=+c.dataset.i;c.onclick=()=>{ouvrir(eds[i]);cur=i;render();};c.onkeydown=ev=>{if(ev.key==='Enter')c.onclick();};});
   });
 }
 function go(i){if(eds.length<2){toast('Une seule édition pour l’instant');return;}cur=(i+eds.length)%eds.length;render();}
 function act(a){
-  if(a==='read')open(eds.find(x=>x.statut==='courante')||eds[0]);
+  if(a==='read')ouvrir(eds.find(x=>x.statut==='courante')||eds[0]);
   if(a==='all'){const t=document.getElementById(innerWidth<=820?'bibliotheque-m':'bibliotheque');t.scrollIntoView({behavior:'smooth'});}
 }
 document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>act(b.dataset.act));
