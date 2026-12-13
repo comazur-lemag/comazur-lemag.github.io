@@ -154,7 +154,7 @@ function stage(){
   hot(st,95,558,307,54,'Explorer la bibliothèque',()=>act('all'));
   hot(st,527,10,95,56,'Accueil',()=>scrollTo({top:0,behavior:'smooth'}));
   hot(st,664,10,141,56,'Bibliothèque',()=>act('all'));
-  hot(st,848,10,104,56,'Archives',()=>act('all'));
+  hot(st,848,10,104,56,'Archives',()=>location.href='bibliotheque.html?statut=archive');
   hot(st,993,10,111,56,'À propos',()=>toast('La page À propos arrive bientôt'));
   const f=st.querySelector('.feat');f.onclick=()=>ouvrir(eds[cur]);f.onkeydown=e=>{if(e.key==='Enter')ouvrir(eds[cur]);};
   return st;
@@ -191,7 +191,7 @@ function render(){
 function go(i){if(eds.length<2){toast('Une seule édition pour l’instant');return;}cur=(i+eds.length)%eds.length;render();}
 function act(a){
   if(a==='read')ouvrir(eds.find(x=>x.statut==='courante')||eds[0]);
-  if(a==='all'){const t=document.getElementById(innerWidth<=820?'bibliotheque-m':'bibliotheque');t.scrollIntoView({behavior:'smooth'});}
+  if(a==='all')location.href='bibliotheque.html';
 }
 document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>act(b.dataset.act));
 let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3000);}

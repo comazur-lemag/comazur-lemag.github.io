@@ -40,6 +40,9 @@ Une seule édition doit avoir le statut `courante`. Le champ `statistiques` vaut
 ## Contenu du dépôt
 
 - `index.html` : page d'accueil (présentoir, étagères, bibliothèque)
+- `bibliotheque.html` : toutes les éditions, filtres par année, recherche (`?statut=archive` pour les archives seules)
+- `edition.html?n=4` : fiche d'une édition (lecture, téléchargement du PDF)
+- `assets/commun.css` et `assets/commun.js` : styles et fonctions partagés
 - `data/editions.json` : liste des éditions
 - `admin.html` : page d'administration (préparer une édition)
 - `scripts/verifier-editions.mjs` et `.github/workflows/publier.yml` : vérification puis publication automatiques
