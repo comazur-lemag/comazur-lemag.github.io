@@ -9,6 +9,46 @@
     "couverture": "assets/couvertures/n04.jpg",
     "heyzine": "",
     "pdf": "",
-    "pages": 30
+    "pages": 30,
+    "statistiques": true
+  },
+  {
+    "id": "n03",
+    "numero": 3,
+    "date_publication": "2026-03",
+    "libelle_date": "Mars 2026",
+    "statut": "archive",
+    "resume": "Édition de printemps : Bon plan campus, Ma vie étudiante (Sales Challenge, Com'Challenge 2026), Press Start, Rendez-vous sur la Côte, mode, musique, La romance change de visage et La touche sportive.",
+    "couverture": "assets/couvertures/n03.jpg",
+    "heyzine": "",
+    "pdf": "",
+    "pages": 21,
+    "statistiques": false
+  },
+  {
+    "id": "n02",
+    "numero": 2,
+    "date_publication": "2025-12",
+    "libelle_date": "Décembre 2025",
+    "statut": "archive",
+    "resume": "Bon plan campus, Ma vie étudiante, Press Start, Rendez-vous sur la Côte, Arrête de copier, commence à t'aimer, C'est ta cam' et Que pouvons-nous en tirer ?",
+    "couverture": "assets/couvertures/n02.jpg",
+    "heyzine": "",
+    "pdf": "",
+    "pages": 22,
+    "statistiques": false
+  },
+  {
+    "id": "n01",
+    "numero": 1,
+    "date_publication": "2025-10",
+    "libelle_date": "Octobre 2025",
+    "statut": "archive",
+    "resume": "Première édition : bons plans étudiants, avantages de la carte étudiante, voyager malin, Ma vie étudiante, Press Start et e-sport, Rendez-vous sur la Côte, mode et confiance en soi, cinéma.",
+    "couverture": "assets/couvertures/n01.jpg",
+    "heyzine": "",
+    "pdf": "",
+    "pages": 22,
+    "statistiques": false
   }
 ]

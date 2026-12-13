@@ -27,11 +27,12 @@ Modèle d'une édition :
   "couverture": "assets/couvertures/n05.jpg",
   "heyzine": "https://heyzine.com/flip-book/...",
   "pdf": "",
-  "pages": 30
+  "pages": 30,
+  "statistiques": true
 }
 ```
 
-Une seule édition doit avoir le statut `courante`. Attention aux virgules entre les éditions.
+Une seule édition doit avoir le statut `courante`. Le champ `statistiques` vaut `true` à partir du N°4 ; les N°1 à 3, antérieurs à KAMELEO, sont à `false` et ne seront pas comptés dans les statistiques. Attention aux virgules entre les éditions.
 
 ## Contenu du dépôt
 
